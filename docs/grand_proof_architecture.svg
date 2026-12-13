@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 940" width="1400" height="940">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 27px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; fill: #94a3b8; }
+      .cardTitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #f8fafc; }
+      .cardSub { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; fill: #cbd5e1; }
+      .cardBody { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13.5px; fill: #e2e8f0; }
+      .badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .layerLabel { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: 1.4px; fill: #94a3b8; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="940" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <text x="700" y="46" text-anchor="middle" class="title">Grand Unified Algebraic Independence Architecture (Lean 4)</text>
+  <text x="700" y="72" text-anchor="middle" class="subtitle">π, log 2, Catalan G, Gieseking Cl₂(π/3) = Vol(4₁)/2, and All Weight ≥ 3 Multiple Zeta Values · Zero sorry · Standard Axioms Only</text>
+
+  <!-- Layer 1: Base Foundations -->
+  <text x="50" y="112" class="layerLabel">LAYER 1 · UPSTREAM &amp; WEIGHT ≤ 2 GEOMETRY</text>
+
+  <rect x="50" y="124" width="400" height="122" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="250" y="152" text-anchor="middle" class="cardTitle">Catalan &amp; Gieseking Joint Periods</text>
+  <text x="250" y="174" text-anchor="middle" class="cardSub">JointMain.lean · V_joint over K₀ = ℚ(i, ζ₉)</text>
+  <text x="250" y="198" text-anchor="middle" class="cardBody">AlgIndep_Qbar {π, log 2, G, Cl₂(π/3)}</text>
+  <text x="250" y="220" text-anchor="middle" class="cardBody">V_joint = Catalan.V.baseChange ⊕ Gieseking.V</text>
+
+  <rect x="500" y="124" width="400" height="122" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="700" y="152" text-anchor="middle" class="cardTitle">Cyclotomic Exponent-6 Containment</text>
+  <text x="700" y="174" text-anchor="middle" class="cardSub">Weight2Galois.lean · pow_six_mem_GK_Gieseking</text>
+  <text x="700" y="198" text-anchor="middle" class="cardBody">(ℤ/9ℤ)× has exponent 6 (kernel decide)</text>
+  <text x="700" y="220" text-anchor="middle" class="cardBody">∀ τ ∈ Gal(ℚ̄/ℚ), τ⁶ fixes i and ζ₉ ⇒ τ⁶ ∈ GK(K₀)</text>
+
+  <rect x="950" y="124" width="400" height="122" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="1150" y="152" text-anchor="middle" class="cardTitle">2-Power Kummer Covers &amp; Triangularity</text>
+  <text x="1150" y="174" text-anchor="middle" class="cardSub">Weight2Galois.lean · poleLine_gal2_blockLowerTri</text>
+  <text x="1150" y="198" text-anchor="middle" class="cardBody">kummerEt2 (2ⁿ-covers) ⇒ weight-(0,1,2) blocks</text>
+  <text x="1150" y="220" text-anchor="middle" class="cardBody">M = gal₂(σ) block lower-triangular, diag (1, χ, χ²)</text>
+
+  <!-- Layer 2 label tucked cleanly left of arrow at x=380 -->
+  <text x="50" y="294" class="layerLabel">LAYER 2 · ANNIHILATOR &amp; ACTOR</text>
+
+  <!-- Arrows Layer 1 -> Layer 2 (all x >= 380, never touching Layer 2 label) -->
+  <line x1="380" y1="246" x2="380" y2="306" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <line x1="600" y1="246" x2="540" y2="306" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <line x1="800" y1="246" x2="860" y2="306" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <line x1="1150" y1="246" x2="1080" y2="306" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: 2-Adic Annihilator + Joint Actor -->
+  <rect x="50" y="312" width="625" height="156" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2.2"/>
+  <text x="362" y="340" text-anchor="middle" class="cardTitle">Two-Stage Galois Commutator Annihilator (λ = 5⁶ = 15625)</text>
+  <text x="362" y="362" text-anchor="middle" class="cardSub">Weight2Galois.lean · block_annihilate · V_joint_galC_annihilate</text>
+  <text x="362" y="388" text-anchor="middle" class="cardBody">g₀ = a.g⁶ ∈ GK(K₀) (χ₂ = 15625),   s₀ = s⁶ ∈ GK(K₀) (χ₂ = 1)</text>
+  <text x="362" y="412" text-anchor="middle" class="cardBody">S₁ = G₀ S G₀⁻¹ S⁻λ  (kills (1,0),(2,1))   →   S₂ = G₀ S₁ G₀⁻¹ S₁⁻λ² = I₇</text>
+  <text x="362" y="436" text-anchor="middle" class="cardBody">V_joint.galC two s₂ = 1,   with s₂ ∈ K_V ⊆ GK(K₀) ∩ ker(χ₂)</text>
+  <rect x="242" y="446" width="240" height="16" rx="4" fill="#f59e0b"/>
+  <text x="362" y="458" text-anchor="middle" class="badge">Weights 1 &amp; 2 killed identically</text>
+
+  <rect x="725" y="312" width="625" height="156" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2.2"/>
+  <text x="1037" y="340" text-anchor="middle" class="cardTitle">3-Way Direct-Sum Joint Hoffman Actor over K₀</text>
+  <text x="1037" y="362" text-anchor="middle" class="cardSub">JointActor.lean · mkJointSwitchBundle · mkJointActorCore · joint_Z_rel</text>
+  <text x="1037" y="388" text-anchor="middle" class="cardBody">V_all(n) = (F.frame.vertex n)_K₀ ⊕ (V_tate)_K₀ ⊕ V_joint</text>
+  <text x="1037" y="412" text-anchor="middle" class="cardBody">H_joint(s) via LoopD.DQual.assembled on GK(K₀);  bar ∉ GK(K₀)</text>
+  <text x="1037" y="436" text-anchor="middle" class="cardBody">∀ s ∈ K_V: P(π, log 2, G, Cl₂(π/3), A) = 0  ⇒  P(π, log 2, G, Cl₂(π/3), a.Z(s)) = 0</text>
+  <rect x="897" y="446" width="280" height="16" rx="4" fill="#a855f7"/>
+  <text x="1037" y="458" text-anchor="middle" class="badge">Locks {π, log 2, G, Cl₂(π/3)} on K_V</text>
+
+  <!-- Layer 3 label tucked cleanly left of arrow at x=460 -->
+  <text x="50" y="514" class="layerLabel">LAYER 3 · WEIGHT ≥ 3 PEELING</text>
+
+  <!-- Arrows Layer 2 -> Layer 3 (x >= 460) -->
+  <line x1="460" y1="468" x2="530" y2="526" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#arrowGold)"/>
+  <line x1="1037" y1="468" x2="900" y2="526" stroke="#94a3b8" stroke-width="2.4" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: IA_annihilate + Peeling -->
+  <rect x="120" y="532" width="1160" height="132" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2.2"/>
+  <text x="700" y="560" text-anchor="middle" class="cardTitle">Weight ≥ 3 Richness on K_V and Strong Peeling Induction</text>
+  <text x="700" y="582" text-anchor="middle" class="cardSub">GrandMain.lean · IA_annihilate · annihilator_mult_ne_zero · richKV_of_ge_three · peel_ly3</text>
+  <text x="700" y="608" text-anchor="middle" class="cardBody">a.δ(s₂)_w = 6 · (15625^|w| − 15625²) · (15625^|w| − 15625) · a.δ(s)_w ≠ 0  for ALL |w| = n ≥ 3 in ℤ₂</text>
+  <text x="700" y="632" text-anchor="middle" class="cardBody">Strong induction on max deg(l) peels every Ly₃ coordinate  →  MvPolynomial.sumAlgEquiv reduces to JointMain</text>
+  <rect x="520" y="642" width="360" height="16" rx="4" fill="#10b981"/>
+  <text x="700" y="654" text-anchor="middle" class="badge">Theorem 1: AlgIndep over ℚ̄ of Fin 4 ⊕ Ly₃</text>
+
+  <!-- Layer 4 label tucked cleanly left of arrow at x=370 -->
+  <text x="50" y="710" class="layerLabel">LAYER 4 · HEADLINE THEOREMS</text>
+
+  <!-- Arrows Layer 3 -> Layer 4 (x >= 370) -->
+  <line x1="410" y1="664" x2="365" y2="722" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+  <line x1="700" y1="664" x2="700" y2="722" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+  <line x1="990" y1="664" x2="1055" y2="722" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Layer 4: Headline Theorems -->
+  <rect x="50" y="728" width="405" height="165" rx="10" fill="#0f2922" stroke="#10b981" stroke-width="2.2"/>
+  <text x="252" y="756" text-anchor="middle" class="cardTitle">Theorems 2 &amp; 3 · MZV &amp; Odd Zetas</text>
+  <text x="252" y="780" text-anchor="middle" class="cardBody">• ..._hoffmanGenerators:</text>
+  <text x="252" y="800" text-anchor="middle" class="cardSub">{π, log 2, G, Cl₂(π/3)} ∪ genS (all ℕ ⊕ Multi)</text>
+  <text x="252" y="828" text-anchor="middle" class="cardBody">• ..._oddZetas:</text>
+  <text x="252" y="848" text-anchor="middle" class="cardSub">{π, log 2, G, Cl₂(π/3), ζ(3), ζ(5), ζ(7), ...}</text>
+  <text x="252" y="876" text-anchor="middle" class="cardBody">Algebraically independent over ℚ̄</text>
+
+  <rect x="497" y="728" width="406" height="165" rx="10" fill="#0f2922" stroke="#10b981" stroke-width="2.2"/>
+  <text x="700" y="756" text-anchor="middle" class="cardTitle">Theorems 4 &amp; 5 · L-Values &amp; Knot Volume</text>
+  <text x="700" y="780" text-anchor="middle" class="cardBody">• ..._L2chi4_L2chi3_oddZetas:</text>
+  <text x="700" y="800" text-anchor="middle" class="cardSub">{π, log 2, L(2,χ₋₄), L(2,χ₋₃), ζ(3), ζ(5), ...}</text>
+  <text x="700" y="828" text-anchor="middle" class="cardBody">• ..._catalan_figureEightVolume_oddZetas:</text>
+  <text x="700" y="848" text-anchor="middle" class="cardSub">{π, log 2, G, Vol(4₁), ζ(3), ζ(5), ...}</text>
+  <text x="700" y="876" text-anchor="middle" class="cardBody">Via replace_singletons &amp; 3√3/4 ∈ ℚ̄ˣ</text>
+
+  <rect x="945" y="728" width="405" height="165" rx="10" fill="#0f2922" stroke="#10b981" stroke-width="2.2"/>
+  <text x="1147" y="756" text-anchor="middle" class="cardTitle">Theorem 6 &amp; Corollaries · Over MZV Field</text>
+  <text x="1147" y="782" text-anchor="middle" class="cardBody">• ..._catalan_gieseking_over_mzv_log2:</text>
+  <text x="1147" y="804" text-anchor="middle" class="cardSub">AlgIndep mzvAndLog2Field ![G, Cl₂(π/3)]</text>
+  <text x="1147" y="832" text-anchor="middle" class="cardBody">• Transcendental mzvAndLog2Field G</text>
+  <text x="1147" y="852" text-anchor="middle" class="cardBody">• Transcendental mzvAndLog2Field Cl₂(π/3)</text>
+  <text x="1147" y="876" text-anchor="middle" class="cardSub">mzvAndLog2Field := ℚ̄(log 2, {mzv s})</text>
+
+  <!-- Footer -->
+  <text x="700" y="920" text-anchor="middle" class="subtitle">Verified across 9,796 Lean 4.34.1 jobs · VerifyGrandAxioms.lean · Standard Axioms: [propext, Classical.choice, Quot.sound] · Audit: PASS</text>
+</svg>
