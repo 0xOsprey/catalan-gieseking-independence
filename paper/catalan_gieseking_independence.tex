@@ -147,8 +147,8 @@ Eliminating both constants \emph{simultaneously} requires:
   \item proving the $2\times 2$ mod-$3$ Heisenberg cocycle matrix has nonzero
         determinant; and
   \item combining the Catalan and Gieseking period systems into a single block-sum
-        vertex $V_{\mathrm{joint}} = (\texttt{Catalan.V.baseChange } h) \oplus \texttt{Gieseking.V}$
-        so a single invocation of \texttt{LoopD.DQual.assembled} moves both periods
+        vertex $V_{\mathrm{joint}} = (\texttt{Catalan.V.baseChange}\; h) \oplus \texttt{Gieseking.V}$
+        so a single invocation of \texttt{LoopD.\allowbreak DQual.\allowbreak assembled} moves both periods
         simultaneously along an infinite $2$-dimensional lattice in $\C^2$.
 \end{enumerate}
 
@@ -263,10 +263,10 @@ and $(1-i)^{1/3^\infty}$, such that:
 \end{theorem}
 
 The proof proceeds by $3$-group Frattini/norm-descent in the Kummer tower over
-$K_0(\mu_{3^\infty}, 2^{1/3^\infty})$ (`Gieseking.cube\_descent\_step` and
-`Gieseking.norm\_cube\_tower`), reducing non-cubicity in the infinite tower to the
+$K_0(\mu_{3^\infty}, 2^{1/3^\infty})$ (\texttt{Gieseking.cube\_descent\_step} and
+\texttt{Gieseking.norm\_cube\_tower}), reducing non-cubicity in the infinite tower to the
 finite base $K_0(\zeta_{36}, \dots)$ and thence to the explicit mod-$2917$ and mod-$3889$
-residue fields, lifted from $\Gal(\Qbar/\Q)$ to $\Gal(\C/\Q)$ via `galRes\_surjective`.
+residue fields, lifted from $\Gal(\Qbar/\Q)$ to $\Gal(\C/\Q)$ via \texttt{galRes\_surjective}.
 
 \section{Non-Vanishing $2 \times 2$ Weight-2 Cocycle Determinant}
 
@@ -288,7 +288,7 @@ Hence the $2\times 2$ cocycle determinant is non-zero even modulo $3$:
   - c_{\mathrm{Cat}}(\sigma_2) c_{\mathrm{Gies}}(\sigma_1) \neq 0 \quad\text{in }\Z_3,
 \]
 and under the standard embedding $e_3\colon \Z_3 \hookrightarrow \C$,
-`det\_e3\_ne\_zero` and `det\_lam\_ne\_zero` yield
+\texttt{det\_e3\_ne\_zero} and \texttt{det\_lam\_ne\_zero} yield
 \[
   \det
   \begin{pmatrix}
@@ -319,11 +319,17 @@ $F_0 \in K_0[X_0, X_1, X_2, X_3]$ vanishing at $(G, \Cl_2(\pi/3), \pi, \log 2)$ 
 for all $k_1, k_2 \in \mathbb{N}$. Viewing the evaluation at $(\pi, \log 2)$ as a bivariate
 polynomial $P_2 \in \C[X, Y]$, univariate root-infinitude in $k_1 \in \mathbb{N}$ extends
 vanishing along each line indexed by $k_2 \in \mathbb{N}$, and a second root-infinitude
-argument in $k_2 \in \mathbb{N}$ forces $P_2(G + t\lambda_{\mathrm{Cat},1} + s\lambda_{\mathrm{Cat},2},\; \Cl_2(\pi/3) + t\lambda_{\mathrm{Gies},1} + s\lambda_{\mathrm{Gies},2}) = 0$
+argument in $k_2 \in \mathbb{N}$ forces
+\[
+  P_2\bigl(G + t\lambda_{\mathrm{Cat},1} + s\lambda_{\mathrm{Cat},2},\;
+          \Cl_2(\pi/3) + t\lambda_{\mathrm{Gies},1} + s\lambda_{\mathrm{Gies},2}\bigr) = 0
+\]
+\begin{sloppypar}
 for all $(t,s) \in \C^2$. Invertibility \texttt{det\_lam\_ne\_zero} gives $P_2 \equiv 0$,
-and \texttt{Gieseking.algebraicIndependent\_K0\_pi\_log2} forces $F_0 = 0$. Descending from
+and \texttt{Gieseking.\allowbreak algebraicIndependent\_\allowbreak K0\_\allowbreak pi\_\allowbreak log2} forces $F_0 = 0$. Descending from
 $K_0$ to $\Q$ and lifting to $\Qbar = \texttt{algebraicClosure }\Q\ \C$ completes
 Theorems~\ref{thm:joint-main}--\ref{thm:corollaries}.
+\end{sloppypar}
 
 \section{Formalization in Lean 4 and Trust Boundary}
 
@@ -332,28 +338,31 @@ with zero \texttt{sorry}s and zero custom axioms, extending \texttt{openai/math}
 at commit \texttt{0a7d702}:
 
 \begin{center}
+\small
 \begin{tabular}{llr}
 \toprule
 Layer & Modules & Lines \\
 \midrule
-Catalan (\cite{OspreyCatalan}) & \texttt{lean/Catalan/\{Mod109,Integrals,Kummer,HeisenbergCover,Main\}.lean} & $5{,}186$ \\
-Gieseking (new) & \texttt{lean/Gieseking/\{Mod109,Integrals,Kummer,HeisenbergCover,Main\}.lean} & $6{,}209$ \\
-Joint (new) & \texttt{lean/Joint/\{JointKummer,JointCocycle,JointMain\}.lean} & $3{,}997$ \\
+Catalan (\cite{OspreyCatalan}) & \texttt{lean/Catalan/\{Mod109,Integrals,Kummer,HeisenbergCover,Main\}} & $5{,}186$ \\
+Gieseking (new) & \texttt{lean/Gieseking/\{Mod109,Integrals,Kummer,HeisenbergCover,Main\}} & $6{,}209$ \\
+Joint (new) & \texttt{lean/Joint/\{JointKummer,JointCocycle,JointMain\}} & $3{,}997$ \\
 \midrule
 Total & $13$ Lean~4 modules ($9{,}793$ Lake build jobs, exit code $0$) & $15{,}392$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-All six theorems exported from \texttt{OAI.NumberTheory.Transcendence.Joint.JointMain}
-(and all four from \texttt{OAI.NumberTheory.Transcendence.Gieseking.Main}) report
+All six theorems exported from \texttt{OAI.\allowbreak NumberTheory.\allowbreak Transcendence.\allowbreak Joint.\allowbreak JointMain}
+(and all four from \texttt{OAI.\allowbreak NumberTheory.\allowbreak Transcendence.\allowbreak Gieseking.\allowbreak Main}) report
 strictly the three standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}
 under \texttt{\#print axioms}.
 
 \subsection*{Acknowledgments}
+\begin{sloppypar}
 This formalization was created in collaboration with \textbf{Antigravity} and builds
 on OpenAI's \texttt{openai/math} transcendence infrastructure (\texttt{0a7d702}) and
-\texttt{0xOsprey/catalan-transcendence}.
+\url{https://github.com/0xOsprey/catalan-transcendence}.
+\end{sloppypar}
 
 \begin{thebibliography}{9}
 

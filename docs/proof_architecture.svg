@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-light" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="720" rx="16" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <text x="600" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">
+    Joint Algebraic Independence of π, log 2, Catalan's Constant, and Gieseking's Constant
+  </text>
+  <text x="600" y="68" text-anchor="middle" font-size="14" font-weight="500" fill="#475569">
+    Lean v4.34.1 Proof Architecture · 13 Modules · 15,392 LOC · Zero sorry · Standard Axioms [propext, Classical.choice, Quot.sound]
+  </text>
+
+  <!-- Row 1: Upstream Foundation -->
+  <rect x="40" y="88" width="1120" height="86" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="600" y="114" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81">
+    Upstream Foundation: openai/math (commit 0a7d702)
+  </text>
+  <text x="600" y="138" text-anchor="middle" font-size="13.5" fill="#1e1b4b">
+    Galois-Orbit Transport Engine: LoopD.DQual.assembled · CoverReadyQual.assembled · Drive.Vertex · ProGalois.assembled
+  </text>
+  <text x="600" y="160" text-anchor="middle" font-size="13.5" fill="#1e1b4b">
+    Base Independence: MixedTate.algebraicIndependent_pi_primeLogs  (algebraic independence of π and log 2 over Q̄)
+  </text>
+
+  <!-- Arrows Row 1 -> Row 2 -->
+  <line x1="360" y1="174" x2="310" y2="208" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="840" y1="174" x2="890" y2="208" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Row 2 Left: Catalan -->
+  <rect x="40" y="212" width="540" height="156" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="310" y="238" text-anchor="middle" font-size="16" font-weight="700" fill="#164e63">
+    Catalan Track  (lean/Catalan/ · 5,186 LOC)
+  </text>
+  <line x1="64" y1="248" x2="556" y2="248" stroke="#a5f3fc" stroke-width="1.5"/>
+  <text x="64" y="272" font-size="13.5" fill="#0f172a">• Open path γ_Cat : -1 → i on P¹ \ {0, 1, ∞} over Q(i, ζ₃)</text>
+  <text x="64" y="295" font-size="13.5" fill="#0f172a">• Weight ≤ 2 periods recover π, log 2, and G = L(2, χ₋₄)</text>
+  <text x="64" y="318" font-size="13.5" fill="#0f172a">• Odd-prime p = 3 degree-27 UT₃(F₃) Heisenberg cover: w³ = α(u)</text>
+  <text x="64" y="341" font-size="13.5" fill="#0f172a">• Fiber α_Cat = (1 + iζ₃)/(1 + iζ₃²)  [non-cube mod 109 (≡ 18)]</text>
+
+  <!-- Row 2 Right: Gieseking -->
+  <rect x="620" y="212" width="540" height="156" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="890" y="238" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">
+    Gieseking Track  (lean/Gieseking/ · 6,209 LOC)
+  </text>
+  <line x1="644" y1="248" x2="1136" y2="248" stroke="#bbf7d0" stroke-width="1.5"/>
+  <text x="644" y="272" font-size="13.5" fill="#0f172a">• Open path γ_Gies : -1 → e^(πi/3) over K₀ = Q(i, ζ₉) = Q(ζ₃₆)</text>
+  <text x="644" y="295" font-size="13.5" fill="#0f172a">• Periods: Cl₂(π/3) = (3√3/4) L(2, χ₋₃)  &amp;  Knot Vol V₄₁ = 2·Cl₂(π/3)</text>
+  <text x="644" y="318" font-size="13.5" fill="#0f172a">• Shared p = 3 degree-27 UT₃(F₃) cover  (Catalan.K0 ≤ Gieseking.K0)</text>
+  <text x="644" y="341" font-size="13.5" fill="#0f172a">• Fiber α_Gies = (1 + ζ₉⁵)/(1 + ζ₉⁸)  [mod 109 &amp; mod 541 witnesses]</text>
+
+  <!-- Arrows Row 2 -> Row 3 -->
+  <line x1="310" y1="368" x2="310" y2="398" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="890" y1="368" x2="500" y2="398" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Row 3 Left: Joint Kummer -->
+  <rect x="40" y="402" width="530" height="140" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="305" y="428" text-anchor="middle" font-size="15.5" font-weight="700" fill="#7c2d12">
+    1. Disjoint Kummer Splitting  (JointKummer.lean · 903 LOC)
+  </text>
+  <line x1="64" y1="438" x2="546" y2="438" stroke="#fed7aa" stroke-width="1.5"/>
+  <text x="64" y="460" font-size="13" fill="#0f172a">• Eliminate (1-i)^(1/3ⁿ) via (1-i)² = -2i inside K₀(μ_3∞, 2^(1/3∞))</text>
+  <text x="64" y="482" font-size="13" fill="#0f172a">• mod 2917: α_Cat ≡ 1284 (cube), α_Gies ≡ 683 (non-cube)  [decide]</text>
+  <text x="64" y="504" font-size="13" fill="#0f172a">• mod 3889: α_Gies ≡ 3784 (cube), α_Cat ≡ 1756 (non-cube) [decide]</text>
+  <text x="64" y="526" font-size="13" font-weight="600" fill="#9a3412">⇒ σ₁, σ₂ ∈ Gal(C/K₀) fixing K₀, μ_3∞, 2^(1/3∞), (1-i)^(1/3∞)</text>
+
+  <!-- Arrow Row 3L -> Row 3R -->
+  <line x1="570" y1="472" x2="624" y2="472" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Row 3 Right: Joint Cocycle -->
+  <rect x="630" y="402" width="530" height="140" rx="12" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+  <text x="895" y="428" text-anchor="middle" font-size="15.5" font-weight="700" fill="#831843">
+    2. 2×2 Weight-2 Cocycle Matrix  (JointCocycle.lean · 2,195 LOC)
+  </text>
+  <line x1="654" y1="438" x2="1136" y2="438" stroke="#fbcfe8" stroke-width="1.5"/>
+  <text x="654" y="460" font-size="13" fill="#0f172a">• Simultaneous 3-adic commutator cocycles c_Cat, c_Gies ∈ Z₃:</text>
+  <text x="654" y="482" font-size="13" fill="#0f172a">• σ₁ fixes α_Cat^(1/3) &amp; moves α_Gies^(1/3):  c_Cat(σ₁) ≡ 0,  c_Gies(σ₁) ≠ 0</text>
+  <text x="654" y="504" font-size="13" fill="#0f172a">• σ₂ fixes α_Gies^(1/3) &amp; moves α_Cat^(1/3): c_Gies(σ₂) ≡ 0,  c_Cat(σ₂) ≠ 0</text>
+  <text x="654" y="526" font-size="13" font-weight="600" fill="#9d174d">⇒ Anti-diagonal mod 3 ⇒ det_cocycle_ne_zero  &amp;  det_lam ≠ 0</text>
+
+  <!-- Arrow Row 3R -> Row 4 -->
+  <line x1="895" y1="542" x2="895" y2="570" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Row 4: Crown Jewel Output -->
+  <rect x="40" y="574" width="1120" height="126" rx="12" fill="#0f172a" stroke="#0284c7" stroke-width="2.5"/>
+  <text x="600" y="601" text-anchor="middle" font-size="16" font-weight="700" fill="#38bdf8">
+    3. Block-Sum Drive.Vertex &amp; 2D Zariski Elimination  (JointMain.lean · 899 LOC)
+  </text>
+  <text x="600" y="626" text-anchor="middle" font-size="13.5" fill="#e2e8f0">
+    V_joint = (Catalan.V.baseChange h) ⊕ Gieseking.V  →  LoopD.DQual.assembled on σ₁^k₁ σ₂^k₂ propagates F₀(G, Cl₂(π/3), π, log 2) = 0
+  </text>
+  <text x="600" y="648" text-anchor="middle" font-size="13.5" fill="#e2e8f0">
+    from a full-rank 2D lattice in C² to all of C², then MixedTate discharges K₀[π, log 2] to yield full independence over Q̄:
+  </text>
+  <rect x="76" y="660" width="1048" height="30" rx="6" fill="#1e293b"/>
+  <text x="600" y="680" text-anchor="middle" font-size="13.5" font-weight="700" fill="#f8fafc">
+    AlgebraicIndependent Q̄ ![π, log 2, G, Cl₂(π/3)]  ·  ![π, log 2, G, V₄₁]  ·  ![π, log 2, L(2,χ₋₄), L(2,χ₋₃)]  ·  G/Cl₂(π/3), G+Cl₂(π/3) transcendental
+  </text>
+</svg>

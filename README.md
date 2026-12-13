@@ -4,6 +4,10 @@ A machine-verified Lean 4 (`v4.34.1`) proof that **π, log 2, Catalan's constant
 
 Built on OpenAI's December 12, 2026 [`openai/math`](https://github.com/openai/math) library (commit [`0a7d702`](https://github.com/openai/math/tree/0a7d702)) and extending [`0xOsprey/catalan-transcendence`](https://github.com/0xOsprey/catalan-transcendence). Created by **0xOsprey** and **Antigravity**.
 
+📄 **[Full Paper (PDF)](paper/catalan_gieseking_independence.pdf)** · 🔍 **[Independent & Upstream Audit](AUDIT.md)** · 🖼️ **[Proof Architecture Diagram](docs/proof_architecture.svg)**
+
+![Joint Proof Architecture](docs/proof_architecture.svg)
+
 ---
 
 ## Verified Main Theorems
@@ -155,8 +159,11 @@ Proving transcendence of $`G`$ and $`\mathrm{Cl}_2(\pi/3)`$ individually still l
 | [`lean/Joint/JointKummer.lean`](lean/Joint/JointKummer.lean) | 903 | `hCat_le_Gies`, mod 2917 / 3889 `decide` witnesses, $`(1-i)^{1/3^n}`$ lemma, `exists_joint_gal_{1,2}` |
 | [`lean/Joint/JointCocycle.lean`](lean/Joint/JointCocycle.lean) | 2,195 | Simultaneous $`2 \times 2`$ weight-2 Heisenberg cocycles & `det_cocycle_ne_zero` / `det_e3_ne_zero` |
 | [`lean/Joint/JointMain.lean`](lean/Joint/JointMain.lean) | 899 | Block-sum vertex `V_joint`, 2D Zariski elimination, `figureEightVolume`, all 6 joint theorems |
-| [`paper/catalan_gieseking_independence.tex`](paper/catalan_gieseking_independence.tex) | 384 | Full LaTeX paper (`amsart`) |
+| [`paper/catalan_gieseking_independence.pdf`](paper/catalan_gieseking_independence.pdf) | 5 pp. | Compiled publication PDF |
+| [`paper/catalan_gieseking_independence.tex`](paper/catalan_gieseking_independence.tex) | 393 | Full LaTeX paper (`amsart`) |
 | [`paper/catalan_gieseking_independence.md`](paper/catalan_gieseking_independence.md) | 41 | Concise research summary |
+| [`AUDIT.md`](AUDIT.md) | 52 | Red-Team audit & upstream `openai/math` (`0a7d702`) trust-boundary audit |
+| [`docs/proof_architecture.svg`](docs/proof_architecture.svg) | — | Vector proof architecture diagram ([2400px PNG](docs/proof_architecture.png)) |
 | [`verify/verify_gieseking_proof.py`](verify/verify_gieseking_proof.py) | 432 | Standalone stdlib Python symbolic, mod 109 / 541, quadrature & 7×7 Galois checks |
 | [`verify/verify_joint_proof.py`](verify/verify_joint_proof.py) | 240 | Standalone stdlib Python mod 2917 / 3889, $`(1-i)^{1/3^n}`$, 2×2 det & knot volume checks |
 
