@@ -1,0 +1,384 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{amsthm,booktabs}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\hypersetup{
+  pdftitle={Joint algebraic independence of pi, log 2, Catalan's constant, and Gieseking's constant},
+  pdfauthor={0xOsprey}
+}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\UT}{UT}
+\DeclareMathOperator{\Vol}{Vol}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\title[Joint independence of Catalan's and Gieseking's constants]
+      {\large Joint algebraic independence of $\pi$, $\log 2$, Catalan's constant,\\and Gieseking's constant}
+\author{0xOsprey}
+\date{December 13, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Building on the Galois-orbit transport engine (\texttt{LoopD.DQual}, \texttt{CoverReadyQual})
+of OpenAI's December~12, 2026 \texttt{openai/math} library and the single-constant
+transcendence proof for Catalan's constant \texttt{0xOsprey/catalan-transcendence},
+we prove in Lean~4 (\texttt{v4.34.1}) that the four fundamental constants
+\[
+  \pi,\qquad \log 2,\qquad
+  G = \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n+1)^2},\qquad
+  \Cl_2(\pi/3) = \sum_{n=1}^{\infty}\frac{\sin(n\pi/3)}{n^2}
+\]
+are \emph{algebraically independent over $\Qbar$}. Since
+$\Cl_2(\pi/3) = \frac{3\sqrt{3}}{4} L(2,\chi_{-3})$ and the hyperbolic volume of
+the figure-eight knot complement $S^3\setminus K_{4_1}$ equals $V_{4_1} = 2\Cl_2(\pi/3)$,
+we also obtain joint algebraic independence over $\Qbar$ for
+$\{\pi, \log 2, L(2,\chi_{-4}), L(2,\chi_{-3})\}$ and $\{\pi, \log 2, G, V_{4_1}\}$,
+algebraic independence of $\{G, \Cl_2(\pi/3)\}$ over $\Q$, and transcendence of
+both $G / \Cl_2(\pi/3)$ and $G + \Cl_2(\pi/3)$.
+
+The proof simultaneously transports a block-sum $14\times 14$ period matrix for the
+open Catalan path $\gamma_{\mathrm{Cat}}\colon -1 \to i$ and the open Gieseking path
+$\gamma_{\mathrm{Gies}}\colon -1 \to e^{\pi i/3}$ on
+$\PP^1_{K_0}\setminus\{0,1,\infty\}$ over $K_0 = \Q(i,\zeta_9) = \Q(\zeta_{36})$
+using two explicit odd-prime $p=3$ degree-$27$ $\UT_3(\F_3)$ Heisenberg covers.
+Disjoint prime-splitting witnesses modulo $2917$ and $3889$ separate the branch
+fibers inside Kummer towers over $K_0(\mu_{3^\infty}, 2^{1/3^\infty}, (1-i)^{1/3^\infty})$,
+yielding an invertible $2\times 2$ mod-$3$ weight-$2$ cocycle matrix and full $2$-dimensional
+Zariski-density elimination in $\C^2$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+The arithmetic nature of odd Dirichlet $L$-values at $s=2$ associated with the
+primitive quadratic characters $\chi_{-4}$ (conductor $4$) and $\chi_{-3}$
+(conductor $3$) is governed by
+\begin{align}
+  G &= L(2,\chi_{-4})
+     = \sum_{n=0}^{\infty}\frac{(-1)^n}{(2n+1)^2}
+     \approx 0.915965594177219\ldots, \label{eq:catalan-def}\\
+  L(2,\chi_{-3})
+     &= \sum_{n=0}^{\infty}\left(\frac{1}{(3n+1)^2}-\frac{1}{(3n+2)^2}\right), \label{eq:l2chi3-def}\\
+  \Cl_2(\pi/3)
+     &= \sum_{n=1}^{\infty}\frac{\sin(n\pi/3)}{n^2}
+      = \frac{3\sqrt{3}}{4}\,L(2,\chi_{-3})
+      \approx 1.014941606409653\ldots, \label{eq:gieseking-def}
+\end{align}
+where $G$ is \emph{Catalan's constant} and $\Cl_2(\pi/3)$ is \emph{Gieseking's
+constant}---the volume of the regular ideal hyperbolic tetrahedron and half the
+hyperbolic volume
+\[
+  V_{4_1} := 2\,\Cl_2(\pi/3) = \frac{3\sqrt{3}}{2}\,L(2,\chi_{-3})
+  \approx 2.029883212819307\ldots
+\]
+of the figure-eight knot complement $S^3 \setminus K_{4_1}$ \cite{Milnor1982,Lewin1981}.
+
+Extending the recent formalization framework of \texttt{openai/math} \cite{OAIMath}
+and the single-constant transcendence proof for $G$ in \cite{OspreyCatalan},
+we construct a complete, zero-\texttt{sorry}, Lean~\texttt{v4.34.1} proof first for
+Gieseking's constant alone (\texttt{Gieseking.Main}) and then for the \emph{joint}
+four-constant algebraic independence of $\{\pi, \log 2, G, \Cl_2(\pi/3)\}$ over
+$\Qbar$ (\texttt{Joint.JointMain}).
+
+\begin{theorem}[Joint Algebraic Independence of $\pi, \log 2, G, \Cl_2(\pi/3)$]\label{thm:joint-main}
+In $\C$, the four numbers $\pi$, $\log 2$, Catalan's constant $G$, and Gieseking's
+constant $\Cl_2(\pi/3)$ are algebraically independent over $\Qbar = \texttt{algebraicClosure }\Q\ \C$:
+\[
+  \trdeg_{\Q}\Q\bigl(\pi,\, \log 2,\, G,\, \Cl_2(\pi/3)\bigr) = 4.
+\]
+\end{theorem}
+
+\begin{theorem}[Dirichlet $L$-values and Figure-Eight Knot Volume]\label{thm:lvalues-vol}
+Equivalently, over $\Qbar$:
+\begin{enumerate}
+  \item $\pi$, $\log 2$, $L(2,\chi_{-4})$, and $L(2,\chi_{-3})$ are algebraically
+        independent over $\Qbar$;
+  \item $\pi$, $\log 2$, Catalan's constant $G$, and the figure-eight knot complement
+        hyperbolic volume $V_{4_1} = 2\,\Cl_2(\pi/3)$ are algebraically independent over $\Qbar$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Independence Corollaries for $G$ and $\Cl_2(\pi/3)$]\label{thm:corollaries}
+In particular:
+\begin{enumerate}
+  \item $G$ and $\Cl_2(\pi/3)$ are algebraically independent over $\Q$;
+  \item both $G / \Cl_2(\pi/3)$ and $G + \Cl_2(\pi/3)$ are transcendental over $\Q$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Why joint independence requires new ingredients}
+Proving transcendence of $G$ and $\Cl_2(\pi/3)$ separately does not prevent a
+nontrivial algebraic relation $F(G, \Cl_2(\pi/3)) = 0$ over $\Qbar[\pi, \log 2]$.
+Eliminating both constants \emph{simultaneously} requires:
+\begin{enumerate}
+  \item embedding both base fields $\Q(i,\zeta_3) \hookrightarrow K_0 := \Q(i,\zeta_9) = \Q(\zeta_{36})$;
+  \item producing \emph{two} global Galois automorphisms $\sigma_1, \sigma_2 \in \Gal(\C/\Q)$
+        that both fix $K_0$, $\mu_{3^\infty}$, $2^{1/3^\infty}$, and $(1-i)^{1/3^\infty}$,
+        while shifting the two weight-$2$ period comparison matrices by linearly
+        independent multiples of $\pi^2$;
+  \item proving the $2\times 2$ mod-$3$ Heisenberg cocycle matrix has nonzero
+        determinant; and
+  \item combining the Catalan and Gieseking period systems into a single block-sum
+        vertex $V_{\mathrm{joint}} = (\texttt{Catalan.V.baseChange } h) \oplus \texttt{Gieseking.V}$
+        so a single invocation of \texttt{LoopD.DQual.assembled} moves both periods
+        simultaneously along an infinite $2$-dimensional lattice in $\C^2$.
+\end{enumerate}
+
+\section{Iterated Integrals and the $\Cl_2(\pi/3)$--$L(2,\chi_{-3})$ Identity}
+
+\subsection{Period-6 identity for $\Cl_2(\pi/3)$}
+In \texttt{Gieseking.Integrals}, we formalize \eqref{eq:gieseking-def} directly from
+the sine series of $\Cl_2(\pi/3)$. Using the period-$6$ pattern of
+$\sin(n\pi/3) \in \{0, \pm \sqrt{3}/2\}$, splitting into residue classes mod $6$ and
+reindexing $n = 2m$ versus odd $n$ establishes the exact series identity
+(\texttt{giesekingConstant\_eq}):
+\[
+  \Cl_2(\pi/3) = \frac{3\sqrt{3}}{4}\,L(2,\chi_{-3}).
+\]
+
+\subsection{Weight $\le 2$ comparison periods along $-1 \to i$ and $-1 \to e^{\pi i/3}$}
+Over $K_0 = \Q(i,\zeta_9)$, let $\omega_0 = dt/t$ and $\omega_1 = dt/(t-1)$ be the
+logarithmic forms on $\PP^1_{K_0}\setminus\{0,1,\infty\}$.
+\begin{itemize}
+  \item Along the straight path $\gamma_{\mathrm{Cat}}\colon -1 \to i$
+        (\cite{OspreyCatalan}), the reverse-timeline weight $\le 2$ iterated integrals
+        evaluate to
+        \[
+          I_0^{\mathrm{Cat}} = -\frac{\pi i}{2},\qquad
+          I_1^{\mathrm{Cat}} = -\frac{\log 2}{2} - \frac{\pi i}{4},\qquad
+          I_{1,0}^{\mathrm{rev,Cat}} = -\frac{\pi^2}{16} + \frac{i\pi}{2}\log 2 - iG.
+        \]
+  \item Along the straight path $\gamma_{\mathrm{Gies}}\colon -1 \to \zeta_6 = -\zeta_9^6 = e^{\pi i/3}$
+        (\texttt{Gieseking.Integrals}), the straight segment avoids $[0,1]$ and yields:
+        \begin{align*}
+          I_0^{\mathrm{Gies}} &= -\frac{2\pi i}{3}, \qquad
+          I_1^{\mathrm{Gies}} = -\log 2 - \frac{\pi i}{3}, \\
+          I_{0,1}^{\mathrm{rev,Gies}} &= -\frac{\pi^2}{9} + \frac{2\pi i}{3}\log 2 - i\,\Cl_2(\pi/3), \\
+          I_{1,0}^{\mathrm{rev,Gies}} &= -\frac{\pi^2}{9} + i\,\Cl_2(\pi/3).
+        \end{align*}
+\end{itemize}
+Thus explicit $K_0$-polynomial observables $P_{\pi}$, $P_{\log 2}$, $P_G$, and
+$P_{\mathrm{Gies}}$ in the $7\times 7$ period comparison matrices recover
+$\pi$, $\log 2$, $G$, and $\Cl_2(\pi/3)$, with weight-$2$ central commutator entries
+mapping cleanly under the commutator series $C_{\mathrm{comm}} = [X_0, X_1]$ to
+$-4\pi^2$ in the $(X_0 X_1)$-coordinate.
+
+\section{Degree-27 $\UT_3(\F_3)$ Heisenberg Covers at $p = 3$}
+
+For both paths, working at the odd prime $p = 3$ avoids $2$-adic ramification at
+$-1$ and $i$: in $K_0$, both endpoints have explicit $3^n$-th roots for every $n \ge 0$
+since $-1 = (-1)^{3^n}$, $i = (\pm i)^{3^n}$, $\zeta_6 = -\zeta_9^6 = (-\zeta_9^2)^3$, and
+$1 - \zeta_6 = -\zeta_9^3 = (-\zeta_9)^3$.
+
+Over the étale coordinate $u^3 = t$, $v^3 = 1 - t$ on $\PP^1_{K_0}\setminus\{0,1,\infty\}$,
+both covers adjoin $w^3 = \alpha(u)$ where
+\[
+  \alpha(u) = \frac{1 - \zeta_3 u}{1 - \zeta_3^2 u}, \qquad
+  \frac{\alpha(\zeta_3 u)}{\alpha(u)} = \left(\frac{1 - \zeta_3^2 u}{v}\right)^3.
+\]
+Using $(1 - u^3) = (1-u)(1-\zeta_3 u)(1-\zeta_3^2 u)$, the lifted deck transformations
+$\tilde{x}\colon (u,v,w) \mapsto (\zeta_3 u, v, \frac{1-\zeta_3^2 u}{v} w)$ and
+$\tilde{y}\colon (u,v,w) \mapsto (u, \zeta_3 v, w)$ satisfy $\tilde{x}^3 = \tilde{y}^3 = \mathrm{id}$
+and generate $\UT_3(\F_3)$ with central commutator $[\tilde{y}, \tilde{x}](w) = \zeta_3 w$.
+Evaluating at the basepoint $-1$ gives $\alpha(-1) = (1+\zeta_3)/(1+\zeta_3^2) = \zeta_3 \in \mu_3$,
+whereas at the endpoints:
+\begin{itemize}
+  \item At $t = i$ ($u = -i$): $\alpha_{\mathrm{Cat}} := \alpha(i_{\mathrm{pt}}) = \frac{1 + i\zeta_3}{1 + i\zeta_3^2}$;
+  \item At $t = \zeta_6$ ($u = -\zeta_9^2$): $\alpha_{\mathrm{Gies}} := \alpha(y_{\mathrm{pt}}) = \frac{1 + \zeta_9^5}{1 + \zeta_9^8}$.
+\end{itemize}
+
+\section{Joint Cyclotomic Kummer Theory and Disjoint Prime Splitting}
+
+The heart of the joint theorem is separating cube roots $\alpha_{\mathrm{Cat}}^{1/3}$ and
+$\alpha_{\mathrm{Gies}}^{1/3}$ over the joint coefficient tower
+\[
+  K_{\infty} := K_0\bigl(\mu_{3^\infty},\, 2^{1/3^\infty},\, (1-i)^{1/3^\infty}\bigr).
+\]
+
+\subsection{Eliminating $(1-i)^{1/3^n}$ via $2^{1/3^n}$ and $K_0$}
+Using $(1 - i)^2 = -2i$ and setting $c_n = -i$ if $3^n \equiv 1 \pmod 4$ and $c_n = i$
+if $3^n \equiv 3 \pmod 4$, we have $c_n^{3^n} = -i$. Consequently, for any $w$ with
+$w^{3^n} = 1 - i$ and $r$ with $r^{3^n} = 2$, $(w^2 / (r c_n))^{3^n} = 1$, and
+writing $m = (3^n + 1)/2$ yields the algebraic inversion formula
+\[
+  w = \frac{(w^2)^m}{1 - i} \in K_0(\mu_{3^\infty}, 2^{1/3^\infty}).
+\]
+Lean lemma \texttt{sigma\_fixes\_one\_sub\_I\_pow\_roots} proves from this that any
+automorphism $\sigma \in \Gal(\C/K_0)$ fixing $\mu_{3^\infty}$ and $2^{1/3^\infty}$
+automatically fixes every $(1 - i)^{1/3^n}$.
+
+\subsection{Mod-$2917$ and Mod-$3889$ finite-field splitting certificates}
+To build $\sigma_1$ fixing $\alpha_{\mathrm{Cat}}^{1/3}$ while moving $\alpha_{\mathrm{Gies}}^{1/3}$,
+and $\sigma_2$ fixing $\alpha_{\mathrm{Gies}}^{1/3}$ while moving $\alpha_{\mathrm{Cat}}^{1/3}$,
+we reduce modulo two primes $p \equiv 1 \pmod{36}$ where $K_0 \subset \F_p$, and compute
+exact cubic characters $x^{(p-1)/3} \pmod p$ via Lean kernel \texttt{decide} theorems
+\texttt{mod2917\_joint} and \texttt{mod3889\_joint}:
+
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+Prime $p$ & $(p-1)/3$ & $i \bmod p$ & $\zeta_9 \bmod p$ & $2,\, 1-i$ & $\alpha_{\mathrm{Cat}} \bmod p$ & $\alpha_{\mathrm{Gies}} \bmod p$ \\
+\midrule
+$2917$ & $972$  & $54$  & $884$ & \textbf{Cubes} & $1284$ (\textbf{Cube}) & $683$ (\textbf{Non-cube}) \\
+$3889$ & $1296$ & $454$ & $238$ & \textbf{Cubes} & $1756$ (\textbf{Non-cube}) & $3784$ (\textbf{Cube}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Joint Automorphisms, \texttt{exists\_joint\_gal\_1} \& \texttt{exists\_joint\_gal\_2}]
+There exist $\sigma_1, \sigma_2 \in \Gal(\C/K_0)$ fixing $\mu_{3^\infty}$, $2^{1/3^\infty}$,
+and $(1-i)^{1/3^\infty}$, such that:
+\begin{itemize}
+  \item $\sigma_1(w_{\mathrm{Cat}}) = w_{\mathrm{Cat}}$ for all $w_{\mathrm{Cat}}^3 = \alpha_{\mathrm{Cat}}$, while $\sigma_1(w_{\mathrm{Gies}}) \ne w_{\mathrm{Gies}}$ for $w_{\mathrm{Gies}}^3 = \alpha_{\mathrm{Gies}}$;
+  \item $\sigma_2(w_{\mathrm{Gies}}) = w_{\mathrm{Gies}}$ for all $w_{\mathrm{Gies}}^3 = \alpha_{\mathrm{Gies}}$, while $\sigma_2(w_{\mathrm{Cat}}) \ne w_{\mathrm{Cat}}$ for $w_{\mathrm{Cat}}^3 = \alpha_{\mathrm{Cat}}$.
+\end{itemize}
+\end{theorem}
+
+The proof proceeds by $3$-group Frattini/norm-descent in the Kummer tower over
+$K_0(\mu_{3^\infty}, 2^{1/3^\infty})$ (`Gieseking.cube\_descent\_step` and
+`Gieseking.norm\_cube\_tower`), reducing non-cubicity in the infinite tower to the
+finite base $K_0(\zeta_{36}, \dots)$ and thence to the explicit mod-$2917$ and mod-$3889$
+residue fields, lifted from $\Gal(\Qbar/\Q)$ to $\Gal(\C/\Q)$ via `galRes\_surjective`.
+
+\section{Non-Vanishing $2 \times 2$ Weight-2 Cocycle Determinant}
+
+Restricting $\sigma_1, \sigma_2$ to the profinite Galois groups $G(K_{\mathrm{Cat}})$ and
+$G(K_{\mathrm{Gies}})$ and projecting the weight-$2$ betti cocycle to $\Z_3$ gives scalars
+$c_{\mathrm{Cat}}(g), c_{\mathrm{Gies}}(g) \in \Z_3$ measuring the commutator shear
+$[X_0, X_1] = X_0 X_1 - X_1 X_0$ on $\delta(g) = \gamma^{-1} \cdot g(\gamma)$.
+Comparing against the $\UT_3(\F_3)$ Heisenberg cover monodromy modulo $3$
+(\texttt{cat\_heis\_mat\_eq}, \texttt{gies\_heis\_mat\_eq}) yields:
+\[
+  c_{\mathrm{Cat}}(\sigma_1) \equiv 0,\qquad
+  c_{\mathrm{Cat}}(\sigma_2) \not\equiv 0,\qquad
+  c_{\mathrm{Gies}}(\sigma_1) \not\equiv 0,\qquad
+  c_{\mathrm{Gies}}(\sigma_2) \equiv 0 \pmod{3}.
+\]
+Hence the $2\times 2$ cocycle determinant is non-zero even modulo $3$:
+\[
+  c_{\mathrm{Cat}}(\sigma_1) c_{\mathrm{Gies}}(\sigma_2)
+  - c_{\mathrm{Cat}}(\sigma_2) c_{\mathrm{Gies}}(\sigma_1) \neq 0 \quad\text{in }\Z_3,
+\]
+and under the standard embedding $e_3\colon \Z_3 \hookrightarrow \C$,
+`det\_e3\_ne\_zero` and `det\_lam\_ne\_zero` yield
+\[
+  \det
+  \begin{pmatrix}
+    \lambda_{\mathrm{Cat},1} & \lambda_{\mathrm{Cat},2} \\
+    \lambda_{\mathrm{Gies},1} & \lambda_{\mathrm{Gies},2}
+  \end{pmatrix} \neq 0,
+  \qquad
+  \lambda_{\bullet,j} = -4i\,e_3\bigl(c_{\bullet}(\sigma_j)\bigr)\,\pi^2.
+\]
+
+\section{Block-Sum Vertex, Orbit Transport, and 2D Zariski Elimination}
+
+Because both Galois groups fix weight-$1$ Kummer periods ($2^{1/3^\infty}$ and $\mu_{3^\infty}$),
+powers $\sigma_1^{k_1} \sigma_2^{k_2}$ ($k_1, k_2 \in \mathbb{N}$) additively shift the
+weight-$2$ commutator coefficients by $k_1 c_{\bullet}(\sigma_1) + k_2 c_{\bullet}(\sigma_2)$.
+Assembling the block-diagonal \texttt{Drive.Vertex}
+\[
+  V_{\mathrm{joint}} := \bigl(\texttt{Catalan.V.baseChange } h_{\mathrm{Cat}\le\mathrm{Gies}}\bigr) \oplus \texttt{Gieseking.V}
+\]
+over $K_0$, proving \texttt{Ready} via \texttt{Drive.Vertex.Ready.sum} and continuity via
+\texttt{Groups.continuous\_glSum}, and applying \texttt{LoopD.DQual.assembled} shows that any
+$F_0 \in K_0[X_0, X_1, X_2, X_3]$ vanishing at $(G, \Cl_2(\pi/3), \pi, \log 2)$ satisfies
+\[
+  F_0\bigl(G + k_1\lambda_{\mathrm{Cat},1} + k_2\lambda_{\mathrm{Cat},2},\;
+          \Cl_2(\pi/3) + k_1\lambda_{\mathrm{Gies},1} + k_2\lambda_{\mathrm{Gies},2},\;
+          \pi,\; \log 2\bigr) = 0
+\]
+for all $k_1, k_2 \in \mathbb{N}$. Viewing the evaluation at $(\pi, \log 2)$ as a bivariate
+polynomial $P_2 \in \C[X, Y]$, univariate root-infinitude in $k_1 \in \mathbb{N}$ extends
+vanishing along each line indexed by $k_2 \in \mathbb{N}$, and a second root-infinitude
+argument in $k_2 \in \mathbb{N}$ forces $P_2(G + t\lambda_{\mathrm{Cat},1} + s\lambda_{\mathrm{Cat},2},\; \Cl_2(\pi/3) + t\lambda_{\mathrm{Gies},1} + s\lambda_{\mathrm{Gies},2}) = 0$
+for all $(t,s) \in \C^2$. Invertibility \texttt{det\_lam\_ne\_zero} gives $P_2 \equiv 0$,
+and \texttt{Gieseking.algebraicIndependent\_K0\_pi\_log2} forces $F_0 = 0$. Descending from
+$K_0$ to $\Q$ and lifting to $\Qbar = \texttt{algebraicClosure }\Q\ \C$ completes
+Theorems~\ref{thm:joint-main}--\ref{thm:corollaries}.
+
+\section{Formalization in Lean 4 and Trust Boundary}
+
+The entire proof is formalized across $15{,}392$ lines of Lean~\texttt{v4.34.1}
+with zero \texttt{sorry}s and zero custom axioms, extending \texttt{openai/math}
+at commit \texttt{0a7d702}:
+
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Layer & Modules & Lines \\
+\midrule
+Catalan (\cite{OspreyCatalan}) & \texttt{lean/Catalan/\{Mod109,Integrals,Kummer,HeisenbergCover,Main\}.lean} & $5{,}186$ \\
+Gieseking (new) & \texttt{lean/Gieseking/\{Mod109,Integrals,Kummer,HeisenbergCover,Main\}.lean} & $6{,}209$ \\
+Joint (new) & \texttt{lean/Joint/\{JointKummer,JointCocycle,JointMain\}.lean} & $3{,}997$ \\
+\midrule
+Total & $13$ Lean~4 modules ($9{,}793$ Lake build jobs, exit code $0$) & $15{,}392$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All six theorems exported from \texttt{OAI.NumberTheory.Transcendence.Joint.JointMain}
+(and all four from \texttt{OAI.NumberTheory.Transcendence.Gieseking.Main}) report
+strictly the three standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}
+under \texttt{\#print axioms}.
+
+\subsection*{Acknowledgments}
+This formalization was created in collaboration with \textbf{Antigravity} and builds
+on OpenAI's \texttt{openai/math} transcendence infrastructure (\texttt{0a7d702}) and
+\texttt{0xOsprey/catalan-transcendence}.
+
+\begin{thebibliography}{9}
+
+\bibitem{OAIMath}
+OpenAI,
+\emph{openai/math: Formalizing transcendence of Catalan's-adjacent mixed Tate periods and explicit $abc$ bounds in Lean 4},
+commit \texttt{0a7d702}, Dec.~12, 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem{OspreyCatalan}
+0xOsprey,
+\emph{catalan-transcendence: Algebraic independence of $\pi$, $\log 2$, and Catalan's constant in Lean 4},
+Dec.~12, 2026,
+\url{https://github.com/0xOsprey/catalan-transcendence}.
+
+\bibitem{Milnor1982}
+J.~W. Milnor,
+\emph{Hyperbolic geometry: the first 150 years},
+Bull. Amer. Math. Soc. (N.S.) \textbf{6} (1982), no.~1, 9--24.
+
+\bibitem{Lewin1981}
+L.~Lewin,
+\emph{Polylogarithms and Associated Functions},
+North-Holland, New York, 1981.
+
+\end{thebibliography}
+
+\end{document}
