@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Grand Unified Algebraic Independence of pi, log 2, Catalan's Constant, Gieseking's Constant, and All Multiple Zeta Values"
+  description: >
+    Lean 4 (v4.34.1) extension built on pinned openai/math commit 0a7d702ba75db81ba09de7600adeefcd637588c1
+    proving that pi, log 2, Catalan's constant G = L(2, chi_-4), and Gieseking's constant
+    Cl_2(pi/3) = (1/2) Vol(4_1) = (3*sqrt(3)/4) L(2, chi_-3) are jointly algebraically independent
+    over algebraicClosure Q C together with all weight >= 3 Hoffman-Lyndon MZV generators and all odd
+    Riemann zeta values zeta(3), zeta(5), zeta(7), ..., and that G and Cl_2(pi/3) remain algebraically
+    independent over Qbar(log 2, MZV).
+  authors:
+    - name: "0xOsprey"
+  responsible_maintainers:
+    - name: "0xOsprey"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Grand Unified Algebraic Independence of pi, log 2, G, Cl_2(pi/3), and All Multiple Zeta Values"
+    authors:
+      - name: "0xOsprey"
+    type: "original-proof"
+    relationship: "original-proof"
+    note: "Extends openai/math (0a7d702) and 0xOsprey/catalan-transcendence across 16 Lean 4 modules (18,143 LOC)."
+    author_endorsement: "participated"
+  - title: "openai/math (Arithmetic tensor geometry, periods and transcendence — Family 382)"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1"
+    type: "web post"
+    relationship: "background"
+    note: "Upstream transcendence infrastructure (LoopD.DQual.assembled, MixedTate.Hoffman.associator, algebraicIndependent_pi_primeLogs) on Lean v4.34.1."
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - "https://github.com/0xOsprey/catalan-transcendence"
+  - "https://github.com/openai/math"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11J85"
+    - "11J91"
+    - "11M32"
+    - "11R32"
+
+status:
+  scope: >
+    Compiles cleanly against openai/math commit 0a7d702ba75db81ba09de7600adeefcd637588c1 on Lean v4.34.1
+    (9,796 Lake jobs, EXIT 0). Note: Palomar minimum toolchain is currently v4.35.0-rc2, so this entry
+    documents v4.34.1 provenance and trust boundaries explicitly via AUDIT.md and AUDIT_GRAND.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "OAI.NumberTheory.Transcendence.Grand.algebraicIndependent_pi_log2_catalan_gieseking_lyndonMZV"
+      file: "lean/Grand/GrandMain.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies:
+        - statement: "LoopD.DQual.assembled, HoffmanBasis, MixedTate.algebraicIndependent_pi_primeLogs"
+          source: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1"
+    - declaration: "OAI.NumberTheory.Transcendence.Grand.algebraicIndependent_pi_log2_catalan_gieseking_hoffmanGenerators"
+      file: "lean/Grand/GrandMain.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "OAI.NumberTheory.Transcendence.Grand.algebraicIndependent_pi_log2_catalan_gieseking_oddZetas"
+      file: "lean/Grand/GrandMain.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "OAI.NumberTheory.Transcendence.Grand.algebraicIndependent_catalan_gieseking_over_mzv_log2"
+      file: "lean/Grand/GrandMain.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity"
+      tool_setup: "Lean 4 v4.34.1 against openai/math commit 0a7d702"
+      cost:
+        wall_time: "1 day"
+        spend_usd: "subscription-based usage"
+        hardware: "Colab cloud VM + local Python/Tectonic checks"
+  notes: "Zero sorrys and strictly standard axioms verified via #print axioms across all 16 modules (18,143 LOC); independent Red-Team audit in AUDIT_GRAND.md."
+
+fidelity:
+  divergences: >
+    Top-level constants (Real.pi, Real.log 2, Catalan.catalanConstant, Gieseking.giesekingConstant,
+    Gieseking.dirichletL2Chi3, Joint.figureEightVolume, riemannZeta) match classical definitions,
+    conditional on openai/math (0a7d702)'s internal transcendence assembly.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - name: "0xOsprey"
+  notes: "Independent Red-Team audit recorded in AUDIT.md and AUDIT_GRAND.md (Verdict: PASS)."
